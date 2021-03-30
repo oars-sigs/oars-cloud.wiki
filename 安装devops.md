@@ -44,7 +44,10 @@ command:
 - --character-set-server=utf8
 - --collation-server=utf8_general_ci
 environment:
-- MYSQL_ROOT_PASSWORD=sunrunvas
+- MYSQL_ROOT_PASSWORD=123456
+- MYSQL_DATABASE=drone
+- MYSQL_USER=drone
+- MYSQL_PASSWORD=123456
 restart: always
 volumes:
 - data:/var/lib/mysql
@@ -52,6 +55,11 @@ volumes:
 
 
  ```
+
+`MYSQL_ROOT_PASSWORD`: mysql root 密码注意修改
+
+`MYSQL_PASSWORD`:  drone 数据库用户密码
+
 
  ## drone 安装 
 
@@ -84,7 +92,7 @@ environment:
 - DRONE_TLS_AUTOCERT=false
 - DRONE_LOGS_DEBUG=true
 - DRONE_DATABASE_DRIVER=mysql
-- DRONE_DATABASE_DATASOURCE=root:sunrunvas@tcp(mysql.middleware:3306)/tpipe
+- DRONE_DATABASE_DATASOURCE=drone:123456@tcp(mysql.devops:3306)/drone
 - DRONE_RPC_SECRET=qwer123
 - DRONE_RUNNER_PRIVILEGED_IMAGES=plugins/docker
 
@@ -98,6 +106,8 @@ environment:
 `DRONE_GITLAB_CLIENT_SECRET` :  刚才申请的gitlab Applications secret
 
 `DRONE_SERVER_HOST`： 访问的主机地址，注意改ip
+
+`DRONE_DATABASE_DATASOURCE` : mysql 连接地址，主要修改数据库密码
 
 访问http://192.168.1.120:38080
 
