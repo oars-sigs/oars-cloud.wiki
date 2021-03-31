@@ -11,11 +11,10 @@
 ```yaml
 image: gitlab/gitlab-ce:13.2.9-ce.0
 restart: always
-hostname: '192.168.1.120'
 environment:
-- GITLAB_OMNIBUS_CONFIG=external_url 'http://192.168.1.120:11000'\ngitlab_rails['gitlab_shell_ssh_port'] = 2222
+- GITLAB_OMNIBUS_CONFIG=external_url 'http://192.168.1.120:11000'
 ports:
-- '11000:80'
+- '11000:11000'
 - '2222:22'
 volumes:
 - 'config:/etc/gitlab'
